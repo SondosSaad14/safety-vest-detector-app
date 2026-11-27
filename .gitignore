@@ -1,0 +1,13 @@
+.conda/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.vscode/
+.streamlit/secrets.toml
+.pytest_cache/
+.mypy_cache/
+*.log
+.DS_Store
+Thumbs.db
