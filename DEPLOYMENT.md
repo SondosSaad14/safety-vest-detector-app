@@ -2,12 +2,27 @@
 
 ## Streamlit Community Cloud
 
-1. Push the project to a GitHub repository. Include `app.py`,
-   `requirements.txt`, and `weights/best.pt`.
-2. Sign in to <https://share.streamlit.io/> with an account that can access the
-   repository, then create a new app.
-3. Select the repository and branch, set the app file path to `app.py`, and
-   deploy. Streamlit will provide the public app URL.
+1. Push `app.py` and `requirements.txt` to the app repository. Keep private
+   model weights in a separate private GitHub repository; do not commit a
+   token or the weights to a public app repository.
+2. In Streamlit Community Cloud, sign in with the account that can access the
+   app repository, create an app, and select its repository, branch, and
+   `app.py` file.
+3. In the app's settings, add these values under **Secrets**. Use a fine-grained
+   GitHub token with read-only Contents access to the private model repository:
+
+   ```toml
+   MODEL_REPO = "owner/private-model-repo"
+   MODEL_REF = "main"
+   MODEL_FILE = "weights/best.pt"
+   GITHUB_TOKEN = "github_pat_..."
+   ```
+
+   The token is only used server-side to download the model. Never commit it
+   to the app repository. If `weights/best.pt` exists locally, the app uses it
+   instead and does not need these secrets.
+4. Choose Python 3.12 in the app's advanced settings, then deploy. Streamlit
+   will provide the public app URL.
 
 ## Temporary public link with ngrok
 

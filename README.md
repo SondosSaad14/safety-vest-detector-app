@@ -19,15 +19,17 @@ uploaded image using a YOLO model.
    python -m streamlit run app.py
    ```
 
-The model weights are loaded from `weights/best.pt`. Keep that file in the
-repository so the app can start.
+The app loads local weights from `weights/best.pt` when available. For a
+public deployment, keep the weights in a private GitHub repository and
+configure the Streamlit secrets described in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Deploy publicly
 
 For a shareable Streamlit Cloud link, push this project to a GitHub repository
 and create an app at <https://share.streamlit.io/>. Select the repository and
-branch, set the app file to `app.py`, and deploy. The repository must include
-`requirements.txt` and `weights/best.pt`.
+branch, set the app file to `app.py`, configure the private-model secrets, and
+deploy. The app repository needs `requirements.txt`; it does not need to
+contain the model weights.
 
 For a temporary public link tunneled from your own computer, see
 [DEPLOYMENT.md](DEPLOYMENT.md).
