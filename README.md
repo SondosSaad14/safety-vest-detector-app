@@ -24,12 +24,7 @@ public deployment, keep the weights in a private GitHub repository and
 configure the Streamlit secrets described in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Deploy publicly
-
-For a shareable Streamlit Cloud link, push this project to a GitHub repository
-and create an app at <https://share.streamlit.io/>. Select the repository and
-branch, set the app file to `app.py`, configure the private-model secrets, and
-deploy. The app repository needs `requirements.txt`; it does not need to
-contain the model weights.
+https://safety-vest-detector-app-live.streamlit.app/
 
 For a temporary public link tunneled from your own computer, see
 [DEPLOYMENT.md](DEPLOYMENT.md).
