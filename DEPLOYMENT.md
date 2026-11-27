@@ -21,8 +21,12 @@
    The token is only used server-side to download the model. Never commit it
    to the app repository. If `weights/best.pt` exists locally, the app uses it
    instead and does not need these secrets.
-4. Choose Python 3.12 in the app's advanced settings, then deploy. Streamlit
-   will provide the public app URL.
+4. Choose Python 3.12 in the app's advanced settings, then deploy. If the app
+   was already deployed with another Python version, delete and recreate it
+   with Python 3.12 selected; Community Cloud does not change an existing
+   app's Python version in place. Streamlit will provide the public app URL.
+   The root-level `packages.txt` installs `libgl1`, a system dependency used
+   by OpenCV on Community Cloud.
 
 ## Temporary public link with ngrok
 
