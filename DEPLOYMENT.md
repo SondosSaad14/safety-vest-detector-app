@@ -25,8 +25,8 @@
    was already deployed with another Python version, delete and recreate it
    with Python 3.12 selected; Community Cloud does not change an existing
    app's Python version in place. Streamlit will provide the public app URL.
-   The root-level `packages.txt` installs `libgl1`, a system dependency used
-   by OpenCV on Community Cloud.
+   The root-level `packages.txt` installs Linux runtime libraries required by
+   OpenCV on Community Cloud.
 
 ## Temporary public link with ngrok
 
